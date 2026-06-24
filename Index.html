@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi página semántica - Electiva II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES CSS (Pedido por el profesor) --- */
+        :root {
+            --primary-color: #0f172a;    
+            --secondary-color: #2563eb;  
+            --accent-color: #f59e0b;     
+            --bg-body: #f8fafc;          
+            --bg-card: #ffffff;          
+            --text-main: #334155;        
+            --text-light: #64748b;       
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-body); 
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- CABECERA CON LOGO --- */
+        header { 
+            background: linear-gradient(135deg, var(--primary-color), #1e293b);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+        }
+        header h1 { font-size: 2.2rem; font-weight: 700; }
+        header p { color: #cbd5e1; font-size: 1rem; }
+
+        /* --- NAVEGACIÓN (Uso de Flexbox) --- */
+        nav { 
+            background: var(--bg-card); 
+            padding: 0.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        nav a { 
+            color: var(--text-main); 
+            font-weight: 500; 
+            text-decoration: none; 
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+        }
+        nav a:hover { 
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* --- LAYOUT PRINCIPAL (Flexbox de 2 columnas) --- */
+        .layout-wrapper { 
+            max-width: 1100px; 
+            margin: 2rem auto; 
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 30px;
+            flex: 1;
+            width: 100%;
+        }
+
+        main { 
+            flex: 2; 
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        section { 
+            background: var(--bg-card); 
+            padding: 2rem; 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow);
+        }
+        h2 { color: var(--primary-color); font-size: 1.5rem; margin-bottom: 15px; }
+        
+        article { 
+            margin-top: 1.5rem;
+            padding: 1.5rem; 
+            background: var(--bg-body);
+            border-radius: var(--radius-md);
+            border-left: 5px solid var(--secondary-color); 
+        }
+        .meta { font-size: 0.85rem; color: var(--text-light); margin-bottom: 10px; }
+
+        /* --- BARRA LATERAL (<aside>) --- */
+        aside { 
+            flex: 1; 
+            background: var(--bg-card); 
+            padding: 2rem; 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow);
+            align-self: start; 
+        }
+        aside h3 { color: var(--primary-color); margin-bottom: 15px; }
+        aside ul { list-style-position: inside; color: var(--text-light); }
+        aside ul li { margin-bottom: 10px; }
+
+        .anuncio-box { 
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e; 
+            padding: 1.2rem; 
+            border-radius: var(--radius-md); 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            text-align: center;
+            margin-top: 2rem;
+            border: 2px dashed var(--accent-color);
+        }
+
+        /* --- PIE DE PÁGINA (<footer>) --- */
+        footer { 
+            background: var(--primary-color);
+            color: #94a3b8;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--secondary-color); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .layout-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <svg class="logo-img" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <h1>Mi sitio con semántica HTML</h1>
+            <p>Estructura moderna desarrollada para Electiva II</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#inicio">Inicio</a>
+            <a href="#articulos">Artículos</a>
+            <a href="#tutoriales">Tutoriales</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <div class="layout-wrapper">
+        <main>
+            <section id="inicio">
+                <h2>🌐 ¿Qué es el SEO Técnico?</h2>
+                <p>El <strong>SEO (Search Engine Optimization)</strong> representa el conjunto de directrices aplicadas para maximizar el posicionamiento orgánico. Los elementos semánticos de HTML5 forman la arquitectura base de esta optimización.</p>
+                <p>A través de un <strong>Crawler</strong> (rastreador), los motores de búsqueda analizan las jerarquías del DOM para indexar las páginas de manera eficiente.</p>
+            </section>
+
+            <section id="articulos">
+                <h2>Artículos Académicos</h2>
+                <article>
+                    <h3>El Rol del HTML Semántico en la Web Moderna</h3>
+                    <div class="meta">Por: Oswaldo Aponte | Fecha: 24/06/2026</div>
+                    <p>Utilizar semántica estructural garantiza un código mantenible, escalable y accesible para tecnologías de asistencia, marcando la diferencia en proyectos profesionales.</p>
+                </article>
+            </section>
+
+            <section id="tutoriales">
+                <h2>Área de Tutoriales</h2>
+                <p>Próximamente se integrarán guías técnicas referentes a manipulación del DOM, objetos JSON y funciones asíncronas.</p>
+            </section>
+
+            <section id="contacto">
+                <h2>Canales de Contacto</h2>
+                <p>Para consultas académicas relacionadas con los laboratorios de desarrollo, escriba al correo del pie de página.</p>
+            </section>
+        </main>
+
+        <aside>
+            <h3>Categorías</h3>
+            <ul>
+                <li>Arquitectura HTML5</li>
+                <li>Variables de CSS</li>
+                <li>Layouts con Flexbox</li>
+            </ul>
+            <div class="anuncio-box">
+                ⚡ Publicidad Especializada<br>
+                Servidores Cloud optimizados para desarrollo web.
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 TecnoBlog - Análisis de Sistemas. Todos los derechos reservados.</p>
+        <p>Contacto del Administrador: <a href="mailto:oswalapon21@gmail.com">oswalapon21@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
